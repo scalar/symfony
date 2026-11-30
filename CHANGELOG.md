@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.3.0 - 2026-11-30
+
+### Breaking changes
+
+- Symfony 7 projects now require Symfony 7.4 or later. The bundle continues to support Symfony 6.4 and 8.x.
+
+### Configuration
+
+- Add a [copyable YAML example](https://github.com/scalar/symfony/blob/v0.3.0/docs/configuration.yaml) generated from Scalar’s configuration schema. Copy it to `config/packages/scalar_symfony.yaml`, set your OpenAPI document URL, and uncomment the options you want to use.
+- A weekly GitHub Actions workflow opens an update PR when the upstream schema changes the generated example.
+
+**Full changelog** [v0.2.0…v0.3.0](https://github.com/scalar/symfony/compare/v0.2.0...v0.3.0)
+
 ## 0.2.0 - 2026-09-18
 
 First official release as `scalar/symfony`, building on Aleksander Frolov's community bundle.
