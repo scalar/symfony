@@ -21,7 +21,7 @@ scalar_symfony:
         # Whether dark mode is on or off initially (light mode)
         # darkMode: true
 
-        # Determine the HTTP client that is selected by default
+        # The default code sample client, as a client ID or a target/client object
         # defaultHttpClient:
         #     targetKey: shell
         #     clientKey: curl
@@ -97,6 +97,12 @@ scalar_symfony:
 
         # Whether to show the "Test Request" button
         # hideTestRequestButton: true
+
+        # Built-in HTTP clients available in code sample pickers. Use a client ID such as
+        # 'node/undici' or a target wildcard such as 'shell/*'. Omit to use the existing
+        # client list, or pass '[]' to hide all built-in clients. 'hiddenClients' still
+        # applies.
+        # httpClients: []
 
         # Allows the user to inject an editor for the spec
         # isEditable: true
@@ -223,6 +229,3 @@ scalar_symfony:
         # Sync navigation with the browser URL. Set to false for embedded references that must
         # leave the host URL and history alone. Defaults to true.
         # urlRouting: false
-
-        # Whether to include default fonts
-        # withDefaultFonts: false
