@@ -1,18 +1,14 @@
 # Release checklist
 
-## Before the first official release
+## Publish a Symfony release
 
-- Review the local commits and the [migration guidance in the README](../README.md#migrating-from-alex-frolovscalar-symfony).
-- Confirm Scalar repository maintainers and the contributor's maintenance role.
-- Confirm ownership of the `scalar/symfony` Packagist entry and its GitHub webhook.
-- Confirm the community package's migration/deprecation notice with its maintainer.
-- Run the test matrix, fresh installation checks, no-dev smoke check, and browser checks.
-- Review the Composer archive: include source, configuration, templates, README, changelog, and license; exclude development dependencies and test files.
-- Choose the release version on the `0.2.x` line and write release notes.
-- After approval, push commits and tag the release. Verify Composer can install the published version.
-- Add the official Symfony integration page and link it from Scalar's integration list only after the package is installable.
+The **Draft release** workflow refreshes the next [GitHub release draft](https://github.com/scalar/symfony/releases) after CI passes on `main`. The draft targets the tested commit and lists the PRs merged since the last release. It proposes a patch version by default, including for generated configuration updates. A `minor` or `major` label on a merged PR requests that version bump.
 
-Repository permissions, Packagist setup, publishing, and official website updates are external release steps. Local commits do not complete them.
+1. Open the draft when you're ready to release. Check its target, version, and release notes. Edit the draft if needed.
+2. Click **Publish release**. GitHub creates the tag at the draft's target commit. The changelog workflow copies the release notes to `CHANGELOG.md` on `main`.
+3. Check that the tag appears on [Packagist](https://packagist.org/packages/scalar/symfony) and verify that Composer installs the published version.
+
+The Composer archive includes the generated `docs/configuration.yaml`, bundle source and configuration, templates, changelog, and license. Make any manual edits to the draft when you're ready to publish because each refresh regenerates its version and notes.
 
 ## Client updates
 
