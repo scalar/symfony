@@ -13,9 +13,10 @@ for (const mode of ['url', 'file', 'content', 'sources']) {
     }
     if (mode === 'url') {
       await page.getByRole('button', { name: 'Test Request (get /ping)', exact: true }).click();
+      const pingUrl = new URL('/api/ping', page.url()).href;
       const [response] = await Promise.all([
-        page.waitForResponse((response) => response.url().endsWith('/api/ping')),
-        page.getByRole('button', { name: 'Send get request to http://127.0.0.1:8765/api/ping', exact: true }).click(),
+        page.waitForResponse((response) => response.url() === pingUrl && response.request().method() === 'GET'),
+        page.getByRole('button', { name: /^Send get request to / }).click(),
       ]);
       expect(response.status()).toBe(200);
       expect(await response.json()).toEqual({ status: 'ok' });
