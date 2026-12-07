@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.1 - 2026-12-07
+
+- Update Scalar configuration options (#15)
+- Draft Symfony releases after CI passes (#16)
+
+**Full changelog** [v0.3.0…v0.3.1](https://github.com/scalar/symfony/compare/v0.3.0...v0.3.1)
+
 ## v0.3.0 - 2026-11-30
 
 ### Breaking changes
