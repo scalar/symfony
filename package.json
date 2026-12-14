@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@scalar/schemas": "0.23.0",
+    "@scalar/schemas": "0.24.0",
     "yaml": "2.9.1"
   }
 }
