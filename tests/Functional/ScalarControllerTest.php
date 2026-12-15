@@ -101,7 +101,9 @@ final class ScalarControllerTest extends TestCase
     {
         yield [null, 'en'];
         yield ['fr', 'fr'];
-        yield ['zh_TW', 'zh-TW'];
+        yield [' zh_TW ', 'zh-TW'];
+        yield ['de-DE-1901-1901', 'de'];
+        yield ['en-u-ca-gregory-U-nu-latn', 'en'];
         yield ['fr_FR.UTF-8', 'fr'];
         yield ['_', 'en'];
     }
