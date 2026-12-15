@@ -43,12 +43,35 @@ final class ScalarController
             $configuration['theme'] = 'none';
         }
 
+        $localization = $configuration['localization'] ?? null;
+        $locale = is_array($localization) ? ($localization['locale'] ?? null) : null;
+
         return new Response($this->twig->render(self::TEMPLATE, [
             'cdn' => $this->config['cdn'],
             'symfonyTheme' => $symfonyTheme,
             'configuration' => $configuration,
+            'documentLanguage' => $this->documentLanguage($locale),
             'configurationJson' => json_encode($configuration, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_THROW_ON_ERROR),
         ]));
+    }
+
+    private function documentLanguage(mixed $locale): string
+    {
+        if (!is_string($locale)) {
+            return 'en';
+        }
+
+        $tag = str_replace('_', '-', trim($locale));
+        $pattern = '/\A(?:[a-z]{2,3}(?:-[a-z]{3}){0,3}|[a-z]{4,8})(?:-[a-z]{4})?(?:-(?:[a-z]{2}|[0-9]{3}))?(?:-(?:[a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*(?:-[0-9a-wy-z](?:-[a-z0-9]{2,8})+)*(?:-x(?:-[a-z0-9]{1,8})+)?\z/i';
+
+        if (1 === preg_match($pattern, $tag)) {
+            return $tag;
+        }
+
+        // A malformed tag or a POSIX locale can still identify its base language.
+        $baseLanguage = substr($tag, 0, strcspn($tag, '-.@'));
+
+        return 1 === preg_match($pattern, $baseLanguage) ? $baseLanguage : 'en';
     }
 
     private function authorize(): void

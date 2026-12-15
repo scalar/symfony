@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Scalar\Symfony\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
@@ -82,6 +83,27 @@ final class ScalarControllerTest extends TestCase
         self::assertSame('none', $configuration['theme']);
         self::assertStringContainsString('data-scalar-theme="symfony"', $html);
         self::assertSame(['title' => 'API Reference'], $configuration['metaData']);
+    }
+
+    #[DataProvider('documentLanguages')]
+    public function testLocalizedDocumentLanguage(?string $locale, string $language): void
+    {
+        $client = $this->createClient(['scalar_options' => ['localization' => ['locale' => $locale]]]);
+        $client->request('GET', '/scalar');
+
+        $response = $client->getResponse();
+        self::assertSame(200, $response->getStatusCode());
+        self::assertStringContainsString('<html lang="'.$language.'">', $response->getContent());
+    }
+
+    /** @return iterable<array{?string, string}> */
+    public static function documentLanguages(): iterable
+    {
+        yield [null, 'en'];
+        yield ['fr', 'fr'];
+        yield ['zh_TW', 'zh-TW'];
+        yield ['fr_FR.UTF-8', 'fr'];
+        yield ['_', 'en'];
     }
 
     public function testCustomPathAndConfiguration(): void
