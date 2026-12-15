@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.4.0 - 2026-12-15
+
+- ci: use Conventional Commits for generated configuration updates (#22)
+- ci: default release drafts to minor (#21)
+- Update Scalar configuration options (#19)
+- fix(symfony): declare the API reference page language (#20)
+- chore(deps-dev): bump @playwright/test from 1.65.1 to 1.65.2 (#18)
+- chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#17)
+
+**Full changelog** [v0.3.1…v0.4.0](https://github.com/scalar/symfony/compare/v0.3.1...v0.4.0)
+
 ## v0.3.1 - 2026-12-07
 
 - Update Scalar configuration options (#15)
