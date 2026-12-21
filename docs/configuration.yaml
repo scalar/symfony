@@ -92,6 +92,9 @@ scalar_symfony:
         # content.
         # hideModels: true
 
+        # Hide third-party AI links in the operation’s Open in menu.
+        # hideOpenInAiLinks: true
+
         # Whether to show the sidebar search bar
         # hideSearch: true
 
